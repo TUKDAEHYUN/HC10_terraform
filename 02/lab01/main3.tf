@@ -7,7 +7,7 @@
 */
 
 resource "aws_eip" "myEIP" {
-  domain   = "vpc"
+  domain = "vpc"
 
   tags = {
     Name = "myEIP"
@@ -26,8 +26,8 @@ resource "aws_nat_gateway" "myPrivateNAT" {
 }
 
 resource "aws_subnet" "myPriSN" {
-  vpc_id                  = aws_vpc.myVPC.id
-  cidr_block              = "10.0.2.0/24"
+  vpc_id     = aws_vpc.myVPC.id
+  cidr_block = "10.0.2.0/24"
 
   tags = {
     Name = "myPriSN"
@@ -85,14 +85,14 @@ resource "aws_vpc_security_group_egress_rule" "allowPri_all" {
 }
 
 resource "aws_instance" "myPriEC2" {
-  ami           = data.aws_ami.myAMI.id
-  instance_type = "t3.micro"
-  subnet_id = aws_subnet.myPriSN.id
+  ami                    = data.aws_ami.myAMI.id
+  instance_type          = "t3.micro"
+  subnet_id              = aws_subnet.myPriSN.id
   vpc_security_group_ids = [aws_security_group.myPriSG.id]
-  key_name = "mykeypair2"
+  key_name               = "mykeypair2"
 
   user_data_replace_on_change = true
-  user_data = <<-EOF
+  user_data                   = <<-EOF
     #!/bin/bash
     dnf install -y httpd
     echo "my WEB" > /var/www/html/index.html
@@ -103,5 +103,5 @@ resource "aws_instance" "myPriEC2" {
     Name = "myPriEC2"
   }
 
-  depends_on = [ aws_key_pair.mykeypair2 ]
+  depends_on = [aws_key_pair.mykeypair2]
 }

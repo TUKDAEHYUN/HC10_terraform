@@ -53,14 +53,14 @@ data "aws_ami" "myAMI" {
 }
 
 resource "aws_instance" "myPubEC2" {
-  ami           = data.aws_ami.myAMI.id
-  instance_type = "t3.micro"
-  subnet_id = aws_subnet.myPubSN.id
+  ami                    = data.aws_ami.myAMI.id
+  instance_type          = "t3.micro"
+  subnet_id              = aws_subnet.myPubSN.id
   vpc_security_group_ids = [aws_security_group.mySG.id]
-  key_name = "mykeypair2"
+  key_name               = "mykeypair2"
 
   user_data_replace_on_change = true
-  user_data = <<-EOF
+  user_data                   = <<-EOF
     #!/bin/bash
     dnf install -y httpd
     echo "my WEB" > /var/www/html/index.html
@@ -71,7 +71,7 @@ resource "aws_instance" "myPubEC2" {
     Name = "myPubEC2"
   }
 
-  depends_on = [ aws_key_pair.mykeypair2 ]
+  depends_on = [aws_key_pair.mykeypair2]
 }
 
 resource "aws_key_pair" "mykeypair2" {
